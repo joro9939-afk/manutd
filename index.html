@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대한전선 | 내일의 가치를 연결합니다</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK (v10+) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <style>
+        body { font-family: 'Noto Sans KR', 'Inter', sans-serif; }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="logo">TAIHAN</div>
+        <nav>
+            <ul>
+                <li><a href="#vision">기업소개</a></li>
+                <li><a href="#business">사업영역</a></li>
+                <li><a href="#esg">ESG경영</a></li>
+                <li><a href="#news">홍보센터</a></li>
+                <li><a href="#careers">인재채용</a></li>
+            </ul>
+        </nav>
+        <div class="header-tools">
+            <div class="burger-menu" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileNav">
+        <ul>
+            <li><a href="#vision">기업소개</a></li>
+            <li><a href="#business">사업영역</a></li>
+            <li><a href="#esg">ESG경영</a></li>
+            <li><a href="#news">홍보센터</a></li>
+            <li><a href="#careers">인재채용</a></li>
+        </ul>
+    </nav>
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-slider">
+                <div class="slide active">
+                    <img src="hero1.png" alt="솔루션 이미지">
+                    <div class="slide-content">
+                        <h1>에너지를 넘어 <br>세상을 연결합니다</h1>
+                        <p>혁신적인 케이블 솔루션으로 글로벌 전력 및 에너지 인프라를 선도합니다.</p>
+                        <a href="#" class="btn-primary">솔루션 보기</a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="hero2.png" alt="ESG 이미지">
+                    <div class="slide-content">
+                        <h1>그린 에너지와 함께하는 <br>지속 가능한 미래</h1>
+                        <p>해상 풍력 및 신재생 에너지 네트워크의 새로운 표준을 제시합니다.</p>
+                        <a href="#" class="btn-primary">ESG 경영 보기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section id="vision" class="vision">
+            <div class="section-title">
+                <h2>내일의 가치를 연결합니다<span class="dot">.</span></h2>
+            </div>
+            <div class="vision-content">
+                <p style="font-size: 1.5rem; max-width: 900px; color: var(--text-muted); word-break: keep-all;">
+                    대한전선은 더 나은 미래를 위한 가치를 창출하는 글로벌 케이블 선도 기업입니다. 
+                    핵심 인프라부터 혁신적인 첨단 솔루션까지, 전 세계의 에너지와 통신 네트워크를 연결해 나갑니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Business Areas -->
+        <section id="business" class="business">
+            <div class="section-title">
+                <h2>사업 영역<span class="dot">.</span></h2>
+            </div>
+            <div class="business-grid">
+                <div class="business-card" data-title="전력 솔루션" data-detail="초고압 지중/해저 케이블 시스템 기술력을 바탕으로 국가 간 전력망 연계 및 해상풍력 단지 구축을 지원합니다. 최고의 전압 레벨과 안정성을 자랑하며 전 세계 에너지 인프라의 핵심을 담당합니다.">
+                    <img src="hero1.png" alt="전력 솔루션">
+                    <div class="business-card-overlay">
+                        <h3>전력 솔루션</h3>
+                        <p>초고압 지중 및 해저 케이블 시스템 솔루션을 제공합니다.</p>
+                    </div>
+                </div>
+                <div class="business-card" data-title="통신 솔루션" data-detail="5G 및 미래 통신 환경에 최적화된 광케이블 솔루션을 제공합니다. 전 세계 데이터 고속도로의 핵심 인프라를 구축하며, 고속 데이터 전송과 안정적인 네트워크 연결을 보장합니다.">
+                    <img src="biz2.png" alt="통신 솔루션">
+                    <div class="business-card-overlay">
+                        <h3>통신 솔루션</h3>
+                        <p>광케이블 및 차세대 네트워크 인프라 구축을 선도합니다.</p>
+                    </div>
+                </div>
+                <div class="business-card" data-title="신재생 에너지" data-detail="기후 위기에 대응하는 탄소 중립 프로젝트의 핵심 파트너로서, 해상풍력 및 태양광 발전용 특수 케이블 솔루션으로 지속 가능한 성장을 지원합니다. 신재생 에너지의 효율적인 전달을 위해 앞서나갑니다.">
+                    <img src="hero2.png" alt="신재생 에너지">
+                    <div class="business-card-overlay">
+                        <h3>신재생 에너지</h3>
+                        <p>해상풍력 및 태양광 발전용 특수 케이블 솔루션을 공급합니다.</p>
+                    </div>
+                </div>
+                <div class="business-card" data-title="글로벌 네트워크" data-detail="북미, 유럽, 중동 등 전 세계 주요 거점에 생산 및 영업망을 확보하여 현지 밀착형 솔루션 제공과 신속한 유지보수를 보장합니다. 전 세계 어디서든 대한전선의 기술력을 만날 수 있습니다.">
+                    <img src="biz4.png" alt="글로벌 네트워크">
+                    <div class="business-card-overlay">
+                        <h3>글로벌 네트워크</h3>
+                        <p>전 세계 30개국 이상의 광범위한 에너지 인프라망을 확장합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESG Section -->
+        <section id="esg" class="esg">
+            <div class="section-title">
+                <h2>ESG 경영<span class="dot">.</span></h2>
+            </div>
+            <div class="esg-grid">
+                <div class="esg-card">
+                    <img src="esg_e.png" alt="Environment">
+                    <div class="esg-overlay">
+                        <span class="esg-tag">E</span>
+                        <h3>환경 경영</h3>
+                        <p>친환경 제품 개발 및 신재생 에너지 인프라 확대를 선도합니다.</p>
+                    </div>
+                </div>
+                <div class="esg-card">
+                    <img src="esg_s.png" alt="Social">
+                    <div class="esg-overlay">
+                        <span class="esg-tag">S</span>
+                        <h3>사회 공헌</h3>
+                        <p>지역사회와 상생하며 안전한 동반 성장의 가치를 실현합니다.</p>
+                    </div>
+                </div>
+                <div class="esg-card">
+                    <img src="esg_g.png" alt="Governance">
+                    <div class="esg-overlay">
+                        <span class="esg-tag">G</span>
+                        <h3>투명 경영</h3>
+                        <p>공정하고 투명한 지배구조를 통해 신뢰받는 기업이 되겠습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news" class="news">
+            <div class="section-title">
+                <h2>홍보센터<span class="dot">.</span></h2>
+            </div>
+            <div class="news-container">
+                <a href="javascript:void(0)" class="news-item" data-type="news" data-title="대한전선, 북미 시장서 500kV 초고압 케이블 수주 성공" data-content="대한전선은 최근 북미 전력청으로부터 약 1,000억원 규모의 500kV 초고압 케이블 프로젝트를 수주했습니다. 이번 수주는 대한전선이 북미 시장에서의 기술력을 다시 한번 인정받은 쾌거로, 글로벌 시장 확대를 가속화할 전망입니다.">
+                    <div class="news-date">2026.05.10</div>
+                    <div class="news-title">대한전선, 북미 시장서 500kV 초고압 케이블 수주 성공</div>
+                    <div class="news-more">→</div>
+                </a>
+                <a href="javascript:void(0)" class="news-item" data-type="news" data-title="2026년 지속가능경영보고서 발간 및 탄소중립 로드맵 발표" data-content="대한전선은 2050 탄소중립 실현을 위한 구체적인 이행 방안을 담은 지속가능경영보고서를 발간했습니다. 재생에너지 사용 확대와 친환경 제품군 강화를 통해 지속 가능한 미래를 구축하는 데 앞장서겠습니다.">
+                    <div class="news-date">2026.04.15</div>
+                    <div class="news-title">2026년 지속가능경영보고서 발간 및 탄소중립 로드맵 발표</div>
+                    <div class="news-more">→</div>
+                </a>
+                <a href="javascript:void(0)" class="news-item" data-type="news" data-title="해상풍력 전문 선박 '팔로스'호, 국내 최대 규모 프로젝트 투입" data-content="대한전선의 해상풍력 전문 시공 선박인 '팔로스'호가 국내 최대 규모의 해상풍력 단지 조성 프로젝트에 전격 투입되었습니다. 이를 통해 해상풍력 분야의 수직 계열화된 경쟁력을 더욱 강화할 예정입니다.">
+                    <div class="news-date">2026.03.22</div>
+                    <div class="news-title">해상풍력 전문 선박 '팔로스'호, 국내 최대 규모 프로젝트 투입</div>
+                    <div class="news-more">→</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Careers Section -->
+        <section id="careers" class="careers">
+            <div class="careers-banner">
+                <h2>함께 성장할 인재를 찾습니다</h2>
+                <p>대한전선의 혁신은 사람으로부터 시작됩니다. 글로벌 에너지 솔루션의 리더로서 세상을 연결할 당신의 열정을 기다립니다.</p>
+                <div class="careers-links" style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="javascript:void(0)" class="btn-primary" id="btnIdeals">인재상 보기</a>
+                    <a href="javascript:void(0)" class="btn-primary" id="btnNotice" style="background: white; color: var(--text-main);">채용공고 확인</a>
+                </div>
+            </div>
+        </section>
+        <!-- Community / Board Section -->
+        <section id="community" class="community">
+            <div class="section-title">
+                <h2>실시간 소통 창구<span class="dot">.</span></h2>
+            </div>
+            <div class="board-container">
+                <div class="board-input">
+                    <input type="text" id="boardName" placeholder="성함">
+                    <textarea id="boardContent" placeholder="자유롭게 의견을 남겨주세요 (실시간으로 반영됩니다)"></textarea>
+                    <button id="btnPost" class="btn-primary">등록하기</button>
+                </div>
+                <div id="boardList" class="board-list">
+                    <!-- 실시간 게시글이 여기에 표시됩니다 -->
+                    <div class="board-loading">Firebase 연결을 확인해주세요...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Business Detail Modal -->
+    <div id="businessModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="Business Image">
+            </div>
+            <div class="modal-info">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="topBtn" class="top-btn">
+        <span>↑</span>
+    </div>
+
+    <div class="fab">
+        <span>+</span>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">TAIHAN</div>
+                <p style="margin-top: 1rem; opacity: 0.5;">미래를 연결하는 글로벌 선도 기업, 대한전선</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>기업소개</h4>
+                    <ul>
+                        <li><a href="#">회사 개요</a></li>
+                        <li><a href="#">경영 철학</a></li>
+                        <li><a href="#">연혁</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>사업영역</h4>
+                    <ul>
+                        <li><a href="#">전력 케이블</a></li>
+                        <li><a href="#">신재생 에너지</a></li>
+                        <li><a href="#">통신 케이블</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>홍보센터</h4>
+                    <ul>
+                        <li><a href="#">보도자료</a></li>
+                        <li><a href="#">자료실</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 대한전선. 모든 권리 보유.</p>
+            <div class="social-links">
+                <a href="#" style="color: white; margin-left: 1rem; text-decoration: none;">YouTube</a>
+                <a href="#" style="color: white; margin-left: 1rem; text-decoration: none;">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
